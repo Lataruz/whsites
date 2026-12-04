@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T06:38:49Z",
+  "updated": "2026-12-04T05:28:11Z",
   "source": "EVE Tycoon regional market stats",
   "method": "sell = average price of the cheapest 5% of sell-order volume (sellAvgFivePercent); min = lowest sell order; null = no sell orders in the region",
   "hubs": {
@@ -9,134 +9,134 @@
       "regionId": 10000002,
       "items": {
         "Fullerite-C28": {
-          "sell": 11791.9,
+          "sell": 11795.7,
           "min": 11490,
-          "orders": 63
-        },
-        "Fullerite-C32": {
-          "sell": 22113.47,
-          "min": 21980,
-          "orders": 30
-        },
-        "Fullerite-C50": {
-          "sell": 8122.42,
-          "min": 7979,
-          "orders": 39
-        },
-        "Fullerite-C60": {
-          "sell": 6699.92,
-          "min": 6345,
-          "orders": 32
-        },
-        "Fullerite-C70": {
-          "sell": 9133.1,
-          "min": 8194,
-          "orders": 47
-        },
-        "Fullerite-C72": {
-          "sell": 6477.88,
-          "min": 6401,
           "orders": 56
         },
+        "Fullerite-C32": {
+          "sell": 21998.05,
+          "min": 21890,
+          "orders": 31
+        },
+        "Fullerite-C50": {
+          "sell": 7970.34,
+          "min": 7969,
+          "orders": 41
+        },
+        "Fullerite-C60": {
+          "sell": 6856.3,
+          "min": 6345,
+          "orders": 27
+        },
+        "Fullerite-C70": {
+          "sell": 8789.94,
+          "min": 8699,
+          "orders": 52
+        },
+        "Fullerite-C72": {
+          "sell": 6496.58,
+          "min": 6490,
+          "orders": 50
+        },
         "Fullerite-C84": {
-          "sell": 9042.81,
-          "min": 8997,
-          "orders": 49
+          "sell": 8968.55,
+          "min": 8599,
+          "orders": 52
         },
         "Fullerite-C320": {
-          "sell": 38743.92,
-          "min": 38500,
-          "orders": 29
+          "sell": 39942.83,
+          "min": 39900,
+          "orders": 20
         },
         "Fullerite-C540": {
-          "sell": 53257.67,
-          "min": 53240,
-          "orders": 34
+          "sell": 53218.9,
+          "min": 53210,
+          "orders": 36
         },
         "Arkonor": {
-          "sell": 3879.25,
+          "sell": 3854.7,
           "min": 2400,
-          "orders": 15
+          "orders": 16
         },
         "Bistot": {
-          "sell": 8289.96,
+          "sell": 2576.27,
           "min": 2340,
-          "orders": 5
+          "orders": 7
         },
         "Crokite": {
-          "sell": 6800,
-          "min": 6800,
-          "orders": 2
+          "sell": 4632,
+          "min": 4632,
+          "orders": 3
         },
         "Dark Ochre": {
-          "sell": null,
-          "min": null,
-          "orders": 0
-        },
-        "Gneiss": {
-          "sell": 3300,
-          "min": 3300,
-          "orders": 4
-        },
-        "Hedbergite": {
-          "sell": 4999,
-          "min": 4999,
+          "sell": 3326,
+          "min": 3326,
           "orders": 1
         },
+        "Gneiss": {
+          "sell": 3297.97,
+          "min": 3297,
+          "orders": 6
+        },
+        "Hedbergite": {
+          "sell": 2000,
+          "min": 2000,
+          "orders": 2
+        },
         "Hemorphite": {
-          "sell": 1058.96,
-          "min": 1058,
+          "sell": 1037.8,
+          "min": 1025,
           "orders": 19
         },
         "Jaspet": {
-          "sell": 712.62,
+          "sell": 713.01,
           "min": 599,
           "orders": 11
         },
         "Kernite": {
-          "sell": 574.63,
-          "min": 562.5,
-          "orders": 78
+          "sell": 568.72,
+          "min": 500,
+          "orders": 84
         },
         "Mercoxit": {
-          "sell": 20000,
-          "min": 20000,
-          "orders": 2
+          "sell": 15080,
+          "min": 15080,
+          "orders": 3
         },
         "Omber": {
-          "sell": 132.7,
-          "min": 111.3,
-          "orders": 80
+          "sell": 126.8,
+          "min": 126.8,
+          "orders": 78
         },
         "Pyroxeres": {
           "sell": 33.99,
-          "min": 24.14,
-          "orders": 13
+          "min": 33.97,
+          "orders": 14
         },
         "Spodumain": {
-          "sell": 13000,
-          "min": 13000,
-          "orders": 10
+          "sell": 13020,
+          "min": 13020,
+          "orders": 7
         },
         "Kernite (Luminous)": {
-          "sell": 202.1,
-          "min": 202.1,
-          "orders": 3
+          "sell": 200,
+          "min": 200,
+          "orders": 2
         },
         "Kernite (Fiery)": {
-          "sell": 444,
-          "min": 444,
+          "sell": 459.3,
+          "min": 203.7,
           "orders": 6
         },
         "Pyroxeres (Solid)": {
-          "sell": 27.37,
-          "min": 24.02,
-          "orders": 9
+          "sell": 28.81,
+          "min": 27.9,
+          "orders": 6
         },
         "Pyroxeres (Viscous)": {
-          "sell": 29.99,
-          "min": 20.04,
-          "orders": 8
+          "sell": 29.88,
+          "min": 29.88,
+          "orders": 7
         },
         "Thick Blue Ice": {
           "sell": null,
@@ -169,9 +169,9 @@
           "orders": 0
         },
         "Krystallos": {
-          "sell": null,
-          "min": null,
-          "orders": 0
+          "sell": 1000000,
+          "min": 1000000,
+          "orders": 1
         },
         "Pristine White Glaze": {
           "sell": null,
@@ -186,49 +186,49 @@
       "regionId": 10000043,
       "items": {
         "Fullerite-C28": {
-          "sell": 12131.72,
-          "min": 12110,
-          "orders": 29
+          "sell": 12113.67,
+          "min": 12080,
+          "orders": 31
         },
         "Fullerite-C32": {
           "sell": 18990,
           "min": 18990,
-          "orders": 18
+          "orders": 15
         },
         "Fullerite-C50": {
-          "sell": 6793.07,
-          "min": 6793,
-          "orders": 35
+          "sell": 6779.09,
+          "min": 6779,
+          "orders": 36
         },
         "Fullerite-C60": {
-          "sell": 5999,
-          "min": 5999,
-          "orders": 22
+          "sell": 5891.18,
+          "min": 5890,
+          "orders": 33
         },
         "Fullerite-C70": {
-          "sell": 7998.14,
-          "min": 7998,
-          "orders": 28
+          "sell": 8584,
+          "min": 8584,
+          "orders": 24
         },
         "Fullerite-C72": {
-          "sell": 5747.21,
-          "min": 5745,
+          "sell": 5740,
+          "min": 5740,
           "orders": 46
         },
         "Fullerite-C84": {
-          "sell": 8475.94,
+          "sell": 8424.87,
           "min": 8400,
-          "orders": 11
+          "orders": 13
         },
         "Fullerite-C320": {
-          "sell": 34859.07,
-          "min": 34800,
-          "orders": 34
+          "sell": 34996.96,
+          "min": 34990,
+          "orders": 33
         },
         "Fullerite-C540": {
-          "sell": 54862.85,
-          "min": 54840,
-          "orders": 16
+          "sell": 54814.23,
+          "min": 54790,
+          "orders": 19
         },
         "Arkonor": {
           "sell": 3993.43,
@@ -271,9 +271,9 @@
           "orders": 1
         },
         "Kernite": {
-          "sell": 484.19,
-          "min": 483.3,
-          "orders": 71
+          "sell": 483.54,
+          "min": 482.8,
+          "orders": 68
         },
         "Mercoxit": {
           "sell": null,
@@ -281,14 +281,14 @@
           "orders": 0
         },
         "Omber": {
-          "sell": 116.28,
+          "sell": 116.56,
           "min": 105,
-          "orders": 46
+          "orders": 49
         },
         "Pyroxeres": {
-          "sell": 49.68,
-          "min": 49,
-          "orders": 10
+          "sell": 16.87,
+          "min": 16.87,
+          "orders": 11
         },
         "Spodumain": {
           "sell": 500000,
@@ -296,24 +296,24 @@
           "orders": 2
         },
         "Kernite (Luminous)": {
-          "sell": 447.69,
+          "sell": 449.52,
           "min": 445,
-          "orders": 3
+          "orders": 4
         },
         "Kernite (Fiery)": {
-          "sell": 653.5,
-          "min": 653.5,
-          "orders": 2
+          "sell": 650,
+          "min": 650,
+          "orders": 3
         },
         "Pyroxeres (Solid)": {
-          "sell": 34.92,
-          "min": 34.9,
-          "orders": 15
+          "sell": 17.97,
+          "min": 17.97,
+          "orders": 17
         },
         "Pyroxeres (Viscous)": {
-          "sell": 70,
-          "min": 70,
-          "orders": 1
+          "sell": 19.72,
+          "min": 19.72,
+          "orders": 3
         },
         "Thick Blue Ice": {
           "sell": null,
@@ -363,39 +363,39 @@
       "regionId": 10000032,
       "items": {
         "Fullerite-C28": {
-          "sell": 11790,
-          "min": 11790,
-          "orders": 9
+          "sell": 12400,
+          "min": 12400,
+          "orders": 8
         },
         "Fullerite-C32": {
-          "sell": 19503.87,
-          "min": 19160,
-          "orders": 10
-        },
-        "Fullerite-C50": {
-          "sell": 7282,
-          "min": 7282,
-          "orders": 9
-        },
-        "Fullerite-C60": {
-          "sell": 5998,
-          "min": 5998,
+          "sell": 19050,
+          "min": 19050,
           "orders": 11
         },
+        "Fullerite-C50": {
+          "sell": 7250,
+          "min": 7250,
+          "orders": 11
+        },
+        "Fullerite-C60": {
+          "sell": 8450,
+          "min": 8450,
+          "orders": 7
+        },
         "Fullerite-C70": {
-          "sell": 8851.46,
-          "min": 8819,
+          "sell": 8675.7,
+          "min": 7814,
           "orders": 18
         },
         "Fullerite-C72": {
-          "sell": 5723.83,
-          "min": 5532,
-          "orders": 27
+          "sell": 5793.6,
+          "min": 5533,
+          "orders": 24
         },
         "Fullerite-C84": {
-          "sell": 7896.52,
-          "min": 7895,
-          "orders": 22
+          "sell": 7991.7,
+          "min": 7990,
+          "orders": 23
         },
         "Fullerite-C320": {
           "sell": 36150,
@@ -403,7 +403,7 @@
           "orders": 3
         },
         "Fullerite-C540": {
-          "sell": 56215.21,
+          "sell": 56000,
           "min": 56000,
           "orders": 6
         },
@@ -433,9 +433,9 @@
           "orders": 1
         },
         "Hedbergite": {
-          "sell": 787.65,
-          "min": 770.3,
-          "orders": 7
+          "sell": 790,
+          "min": 790,
+          "orders": 6
         },
         "Hemorphite": {
           "sell": 1485,
@@ -448,9 +448,9 @@
           "orders": 1
         },
         "Kernite": {
-          "sell": 541.01,
-          "min": 540,
-          "orders": 50
+          "sell": 540.95,
+          "min": 539,
+          "orders": 48
         },
         "Mercoxit": {
           "sell": null,
@@ -458,14 +458,14 @@
           "orders": 0
         },
         "Omber": {
-          "sell": 144.15,
-          "min": 104.1,
-          "orders": 34
+          "sell": 132.53,
+          "min": 106.6,
+          "orders": 35
         },
         "Pyroxeres": {
-          "sell": 64.92,
-          "min": 20.33,
-          "orders": 11
+          "sell": 64.97,
+          "min": 64.97,
+          "orders": 12
         },
         "Spodumain": {
           "sell": null,
@@ -473,24 +473,24 @@
           "orders": 0
         },
         "Kernite (Luminous)": {
-          "sell": 419.44,
-          "min": 418.9,
-          "orders": 12
+          "sell": 418.27,
+          "min": 320,
+          "orders": 11
         },
         "Kernite (Fiery)": {
-          "sell": 430,
-          "min": 430,
-          "orders": 8
+          "sell": 441.1,
+          "min": 441.1,
+          "orders": 6
         },
         "Pyroxeres (Solid)": {
-          "sell": 55.33,
-          "min": 55.33,
-          "orders": 1
+          "sell": 55.31,
+          "min": 55.3,
+          "orders": 4
         },
         "Pyroxeres (Viscous)": {
-          "sell": 57.99,
-          "min": 57.99,
-          "orders": 2
+          "sell": 57.98,
+          "min": 57.98,
+          "orders": 3
         },
         "Thick Blue Ice": {
           "sell": null,
@@ -550,9 +550,9 @@
           "orders": 4
         },
         "Fullerite-C50": {
-          "sell": 6981.55,
-          "min": 6508,
-          "orders": 6
+          "sell": 7150,
+          "min": 7150,
+          "orders": 5
         },
         "Fullerite-C60": {
           "sell": 6329.12,
@@ -560,9 +560,9 @@
           "orders": 6
         },
         "Fullerite-C70": {
-          "sell": 8859.92,
-          "min": 8850,
-          "orders": 8
+          "sell": 7499,
+          "min": 7499,
+          "orders": 10
         },
         "Fullerite-C72": {
           "sell": 5876.47,
@@ -590,9 +590,9 @@
           "orders": 5
         },
         "Bistot": {
-          "sell": 1750,
-          "min": 1750,
-          "orders": 2
+          "sell": 2101,
+          "min": 2101,
+          "orders": 1
         },
         "Crokite": {
           "sell": null,
@@ -615,9 +615,9 @@
           "orders": 0
         },
         "Hemorphite": {
-          "sell": 2400,
-          "min": 2400,
-          "orders": 4
+          "sell": 3750,
+          "min": 3750,
+          "orders": 2
         },
         "Jaspet": {
           "sell": null,
@@ -625,19 +625,19 @@
           "orders": 0
         },
         "Kernite": {
-          "sell": 506.47,
-          "min": 500,
-          "orders": 71
+          "sell": 498.2,
+          "min": 450,
+          "orders": 64
         },
         "Mercoxit": {
-          "sell": 19000,
-          "min": 19000,
+          "sell": 18000,
+          "min": 18000,
           "orders": 1
         },
         "Omber": {
           "sell": 98,
           "min": 98,
-          "orders": 32
+          "orders": 33
         },
         "Pyroxeres": {
           "sell": 150,
@@ -657,7 +657,7 @@
         "Kernite (Fiery)": {
           "sell": 260,
           "min": 260,
-          "orders": 4
+          "orders": 3
         },
         "Pyroxeres (Solid)": {
           "sell": 70.7,
