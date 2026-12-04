@@ -1163,6 +1163,8 @@ const shatteredSites = [
 ];
 
 /* ---------------- search index ---------------- */
+const TAG_NAMES = {WEB:'Webifier', VAMP:'Vampire (energy drain)', SCRAM:'Warp scrambler', RREP:'Remote repair'};
+function tagTitle(tag){ return tag.split('/').map(t=>TAG_NAMES[t]||t).join(', '); }
 function shipText(s){ return [s.name, s.hull, s.tag||''].join(' '); }
 function buildSearch(site){
   const parts = [site.name];
@@ -1182,7 +1184,7 @@ function shipRow(s){
     <span class="ship-name">${s.name}</span>
     <span class="ship-qty">×${s.qty}</span>
     <span class="ship-hull">${s.hull}</span>
-    ${s.tag?`<span class="ship-tag">${s.tag}</span>`:''}
+    ${s.tag?`<span class="ship-tag" title="${tagTitle(s.tag)}">${s.tag}</span>`:''}
     ${s.trigger?`<span class="trigger-flag">${s.trigger==='?'?'trigger?':'trigger'}</span>`:''}
     ${s.note?`<span class="ship-note">${s.note}</span>`:''}
   </li>`;
@@ -1244,20 +1246,26 @@ function priceUsable(site, name){
 }
 
 // Estimated value of one gas or ore site: units × sell price at the chosen hub.
+// "solid" counts only prices that aren't flagged; "thin" is the part resting on flagged prices.
 function siteValue(site){
-  let total = 0, cargo = 0;
+  let total = 0, cargo = 0, solid = 0, solidCargo = 0, thin = 0;
   const missing = [], flagged = [];
   const rows = site.clouds ? site.clouds.map(c=>({name:c.gas, units:c.units}))
                            : site.ores.map(o=>({name:o.ore, units:o.units, cargo:o.cargo}));
   rows.forEach(r=>{
     const p = priceUsable(site, r.name);
     if(p===null){ missing.push({name:r.name, reason: priceOf(r.name)===null ? 'none' : 'thin'}); return; }
-    total += r.units * p;
+    const v = r.units * p;
+    total += v;
     if(r.cargo) cargo += r.cargo;
-    if(priceFlag(r.name)) flagged.push(r.name);
+    if(priceFlag(r.name)){ flagged.push(r.name); thin += v; }
+    else { solid += v; if(r.cargo) solidCargo += r.cargo; }
   });
-  const perM3 = (site.ores && cargo>0) ? total/cargo : null;
-  return {total, perM3, missing, flagged, partial: missing.length>0, priced: rows.length-missing.length, count: rows.length};
+  // If every price is thin there is no solid part, so fall back to the full figure.
+  const allThin = solid===0 && thin>0;
+  const headline = allThin ? total : solid;
+  const perM3 = site.ores ? (allThin ? (cargo>0 ? total/cargo : null) : (solidCargo>0 ? solid/solidCargo : null)) : null;
+  return {total, solid, thin, allThin, headline, perM3, missing, flagged, partial: missing.length>0, priced: rows.length-missing.length, count: rows.length};
 }
 
 // "A, B (no Hek sell orders); C (too few Hek sell orders)"
@@ -1274,10 +1282,11 @@ function missingText(missing){
 function valueStrip(site){
   const v = siteValue(site);
   return `<div class="value-strip">
-    <span class="value-main">${v.partial?'≥':'≈'} ${fmtIsk(v.total)} <small>ISK${v.partial?` · partial, ${v.priced} of ${v.count} priced`:''}</small></span>
-    ${v.perM3!==null?`<span class="value-sub">${Math.round(v.perM3).toLocaleString('en-US')} ISK per m³${v.partial?' (priced items only)':''}</span>`:''}
+    <span class="value-main">${v.partial?'≥':'≈'} ${fmtIsk(v.headline)}${v.allThin?'<span class="star">*</span>':''} <small>ISK${v.partial?` · partial, ${v.priced} of ${v.count} priced`:''}</small></span>
+    ${(v.thin>0 && !v.allThin)?`<span class="value-thin">+ ${fmtIsk(v.thin)} on thin prices<span class="star">*</span></span>`:''}
+    ${v.perM3!==null?`<span class="value-sub">${Math.round(v.perM3).toLocaleString('en-US')} ISK per m³${(v.partial || (v.thin>0 && !v.allThin))?' (reliable prices only)':''}</span>`:''}
     ${v.missing.length?`<span class="value-miss">Not counted: ${missingText(v.missing)}</span>`:''}
-    ${v.flagged.length?`<span class="value-flag"><span class="star">*</span> Thin or unusual price: ${v.flagged.map(esc).join(', ')}</span>`:''}
+    ${v.flagged.length?`<span class="value-flag"><span class="star">*</span> Thin or unusual price${v.allThin?'':', kept out of the main figure'}: ${v.flagged.map(esc).join(', ')}</span>`:''}
   </div>`;
 }
 
@@ -1299,7 +1308,7 @@ function updatePriceStamp(){
 function waveCard(site, accent, classLabel){
   return `<article class="site-card" style="--accent:${accent};--accent-dim:${accent==='var(--combat)'?'var(--combat-dim)':accent==='var(--datarelic)'?'var(--datarelic-dim)':accent}">
     <div class="site-card-head">
-      <span class="class-badge">${classLabel}</span>
+      ${showBadges?`<span class="class-badge">${classLabel}</span>`:''}
       <h3>${site.name}</h3>
       ${site.type?`<span class="type-badge">${site.type}</span>`:''}
     </div>
@@ -1323,7 +1332,7 @@ function waveCard(site, accent, classLabel){
 function gasCard(site){
   return `<article class="site-card" style="--accent:var(--gas);--accent-dim:var(--gas-dim)">
     <div class="site-card-head">
-      <span class="class-badge">${site.classRange}</span>
+      ${showBadges?`<span class="class-badge">${site.classRange}</span>`:''}
       <h3>${site.name}</h3>
     </div>
     ${valueStrip(site)}
@@ -1344,7 +1353,7 @@ function gasCard(site){
 function oreCard(site){
   return `<article class="site-card" style="--accent:var(--ore);--accent-dim:var(--ore-dim)">
     <div class="site-card-head">
-      <span class="class-badge">${site.classRange}</span>
+      ${showBadges?`<span class="class-badge">${site.classRange}</span>`:''}
       <h3>${site.name}</h3>
     </div>
     ${valueStrip(site)}
@@ -1367,7 +1376,7 @@ function shatteredCard(site){
   const anyPrice = site.ores.some(o=>priceUsable(site,o.ore)!==null);
   return `<article class="site-card" style="--accent:var(--shattered);--accent-dim:var(--shattered-dim)">
     <div class="site-card-head">
-      <span class="class-badge">${site.classRange}</span>
+      ${showBadges?`<span class="class-badge">${site.classRange}</span>`:''}
       <h3>${site.name}</h3>
       <span class="type-badge">${site.kind}</span>
     </div>
@@ -1389,6 +1398,7 @@ function shatteredCard(site){
 /* ---------------- state & filtering ---------------- */
 const classList = ["C1","C2","C3","C4","C5","C6"];
 let activeCategory = "combat";
+let showBadges = false; // class badges are redundant while cards sit under class group headings
 let activeType = "all";
 let selectedClasses = new Set();
 
@@ -1408,14 +1418,20 @@ classList.forEach(c=>{
 function syncChips(){
   [...classChipsEl.children].forEach(b=>{
     b.classList.toggle('active', selectedClasses.has(b.dataset.class));
+    b.setAttribute('aria-pressed', selectedClasses.has(b.dataset.class));
     b.style.setProperty('--chip-accent', accentFor(activeCategory));
   });
   document.querySelectorAll('#typeToggle .chip').forEach(b=>{
     b.classList.toggle('active', b.dataset.type===activeType);
+    b.setAttribute('aria-pressed', b.dataset.type===activeType);
     b.style.setProperty('--chip-accent', accentFor(activeCategory));
   });
   const dirty = selectedClasses.size>0 || activeType!=='all' || search.value.trim()!=='' || sortSelect.value!=='default';
   document.getElementById('resetBtn').classList.toggle('show', dirty);
+  // Phone "Filters" button: say how many filters are on, and which market
+  const on = selectedClasses.size + (activeType!=='all'?1:0) + (search.value.trim()?1:0) + (sortSelect.value!=='default'?1:0);
+  const priced = activeCategory==='gas' || activeCategory==='ore' || activeCategory==='shattered';
+  document.getElementById('filterToggle').innerHTML = 'Filters' + (on?` <b>(${on})</b>`:'') + (priced?` · ${esc(hubLabel())}`:'');
 }
 
 function accentFor(cat){
@@ -1435,7 +1451,13 @@ const tabsEl = document.getElementById('tabs');
 tabsEl.querySelectorAll('.tab').forEach(t=>{
   t.addEventListener('click', ()=>{
     activeCategory = t.dataset.cat;
-    tabsEl.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active', x===t));
+    tabsEl.querySelectorAll('.tab').forEach(x=>{
+      const on = x===t;
+      x.classList.toggle('active', on);
+      x.setAttribute('aria-selected', on);
+      x.tabIndex = on ? 0 : -1;
+    });
+    t.scrollIntoView({block:'nearest', inline:'nearest'});
     document.getElementById('typeToggle').classList.toggle('show', activeCategory==='datarelic');
     document.getElementById('drCallout').classList.toggle('show', activeCategory==='datarelic');
     document.getElementById('shCallout').classList.toggle('show', activeCategory==='shattered');
@@ -1464,9 +1486,45 @@ marketSelect.addEventListener('change', ()=>{
   currentHub = marketSelect.value;
   try{ localStorage.setItem('wh-market', currentHub); }catch(e){}
   updatePriceStamp();
+  syncChips();
   render();
 });
-tabsEl.querySelector('[data-cat="combat"]').classList.add('active');
+{
+  const first = tabsEl.querySelector('[data-cat="combat"]');
+  first.classList.add('active'); first.setAttribute('aria-selected','true'); first.tabIndex = 0;
+}
+// Arrow keys move between tabs (standard tab-list keyboard pattern)
+tabsEl.addEventListener('keydown', e=>{
+  const tabs = [...tabsEl.querySelectorAll('.tab')];
+  const i = tabs.indexOf(document.activeElement);
+  if(i<0) return;
+  let j = null;
+  if(e.key==='ArrowRight') j = (i+1)%tabs.length;
+  else if(e.key==='ArrowLeft') j = (i-1+tabs.length)%tabs.length;
+  else if(e.key==='Home') j = 0;
+  else if(e.key==='End') j = tabs.length-1;
+  if(j===null) return;
+  e.preventDefault();
+  tabs[j].focus();
+  tabs[j].click();
+});
+// Fade the edge of the tab row when more tabs are hidden off-screen
+function updateTabFade(){
+  const max = tabsEl.scrollWidth - tabsEl.clientWidth;
+  tabsEl.classList.toggle('fade-left', tabsEl.scrollLeft > 2);
+  tabsEl.classList.toggle('fade-right', tabsEl.scrollLeft < max-2);
+}
+tabsEl.addEventListener('scroll', updateTabFade, {passive:true});
+window.addEventListener('resize', updateTabFade);
+// Phone-only "Filters" button shows or hides the filter row
+const toolbarEl = document.querySelector('.toolbar');
+const filterToggle = document.getElementById('filterToggle');
+filterToggle.addEventListener('click', ()=>{
+  const open = toolbarEl.classList.toggle('filters-open');
+  filterToggle.setAttribute('aria-expanded', open);
+});
+// Tag key is open on wide screens, folded away on phones
+try{ if(window.matchMedia('(min-width:641px)').matches) document.getElementById('legendWrap').open = true; }catch(e){}
 
 document.querySelectorAll('#typeToggle .chip').forEach(b=>{
   b.addEventListener('click', ()=>{ activeType = b.dataset.type; syncChips(); render(); });
@@ -1475,9 +1533,13 @@ document.querySelectorAll('#typeToggle .chip').forEach(b=>{
 const search = document.getElementById('search');
 search.addEventListener('input', ()=>{ syncChips(); render(); });
 
-document.getElementById('resetBtn').addEventListener('click', ()=>{
+function resetFilters(){
   selectedClasses.clear(); activeType='all'; search.value=''; sortSelect.value='default';
   syncChips(); render();
+}
+document.getElementById('resetBtn').addEventListener('click', resetFilters);
+document.getElementById('grid').addEventListener('click', e=>{
+  if(e.target.closest('[data-reset]')){ resetFilters(); search.focus(); }
 });
 
 function render(){
@@ -1513,7 +1575,7 @@ function render(){
   const sortMode = (activeCategory==='gas' || activeCategory==='ore' || activeCategory==='shattered') ? sortSelect.value : 'default';
   if(sortMode!=='default'){
     // One flat list, so the order isn't broken up by class groups
-    const keyFn = sortMode==='perm3' ? (s=>siteValue(s).perM3 ?? -1) : (s=>siteValue(s).total);
+    const keyFn = sortMode==='perm3' ? (s=>siteValue(s).perM3 ?? -1) : (s=>siteValue(s).headline);
     filtered.sort((a,b)=>keyFn(b)-keyFn(a));
     groups.set(sortMode==='perm3' ? 'Sorted by ISK per m³' : 'Sorted by estimated value', filtered);
   } else {
@@ -1524,6 +1586,7 @@ function render(){
     });
   }
 
+  showBadges = sortMode!=='default';
   const accent = accentVarFor(activeCategory);
   let html = '';
   groups.forEach((list, key)=>{
@@ -1536,13 +1599,15 @@ function render(){
     html += `<div class="group"><p class="group-title">${key}</p><div class="cards">${cards}</div></div>`;
   });
 
-  grid.innerHTML = html || `<p class="empty-state">No sites match those filters.</p>`;
+  grid.innerHTML = html || `<div class="empty-state">No sites match those filters.<button type="button" data-reset>Reset filters</button></div>`;
+  grid.setAttribute('aria-labelledby', 'tab-'+activeCategory);
   document.getElementById('countLine').textContent = `${filtered.length} site${filtered.length===1?'':'s'} shown`;
 }
 
 syncChips();
 updatePriceStamp();
 render();
+updateTabFade();
 
 // When hosted, pick up the daily-refreshed prices.json (silently keeps the fallback if unavailable)
 fetch('prices.json', {cache:'no-store'})
