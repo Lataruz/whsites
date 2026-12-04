@@ -23,7 +23,7 @@
     --border-soft:#1B212B;
     --text:#DEE3EA;
     --text-dim:#8A93A3;
-    --text-faint:#5A6376;
+    --text-faint:#7E889A;
 
     --combat:#D97354;
     --combat-dim:rgba(217,115,84,.13);
@@ -62,7 +62,7 @@
     position:relative;
     overflow:hidden;
     border-bottom:1px solid var(--border-soft);
-    padding:56px 0 36px;
+    padding:44px 0 30px;
   }
   .glyph{
     position:absolute;
@@ -81,8 +81,8 @@
     font-size:clamp(28px,4vw,40px);
     font-weight:700;
     letter-spacing:-.01em;
-    margin:0 0 12px;
-    max-width:14ch;
+    margin:0 0 10px;
+    max-width:24ch;
   }
   .lede{
     font-size:16px;
@@ -98,6 +98,18 @@
   }
   .stat-line strong{color:var(--sleeper);font-weight:600;}
 
+  .legend-wrap > summary{
+    display:none;
+    cursor:pointer;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--text-dim);
+    list-style:none;
+  }
+  .legend-wrap > summary::-webkit-details-marker{display:none;}
+  .legend-wrap > summary::before{content:"+ ";color:var(--text-faint);}
+  .legend-wrap[open] > summary::before{content:"\2212 ";}
+  .legend-wrap[open] > summary{margin-bottom:10px;}
   .legend{
     display:flex;
     flex-wrap:wrap;
@@ -149,6 +161,9 @@
     transition:color .15s ease, border-color .15s ease;
   }
   .tab:hover{color:var(--text);}
+  .tabs.fade-right{-webkit-mask-image:linear-gradient(to right,#000 85%,transparent);mask-image:linear-gradient(to right,#000 85%,transparent);}
+  .tabs.fade-left{-webkit-mask-image:linear-gradient(to left,#000 85%,transparent);mask-image:linear-gradient(to left,#000 85%,transparent);}
+  .tabs.fade-left.fade-right{-webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);}
   .tab.active{color:var(--tab-accent,var(--text));border-color:var(--tab-accent,var(--text));}
   .tab:focus-visible{outline:2px solid var(--sleeper);outline-offset:3px;}
 
@@ -186,10 +201,10 @@
     font-size:13px;
     padding:7px 12px 7px 30px;
     border-radius:var(--radius);
-    width:200px;
+    width:260px;
     transition:border-color .15s ease, width .2s ease;
   }
-  #search:focus{border-color:var(--sleeper);outline:none;width:230px;}
+  #search:focus{border-color:var(--sleeper);outline:none;width:280px;}
   .search-wrap::before{
     content:"";
     position:absolute;
@@ -288,6 +303,11 @@
     color:var(--text);
   }
   .value-main small{font-size:12px;font-weight:500;color:var(--text-dim);}
+  .value-thin{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    color:var(--ore);
+  }
   .value-sub{
     font-family:'IBM Plex Mono',monospace;
     font-size:12px;
@@ -319,8 +339,7 @@
   }
   .ore-row.priced{font-size:12px;}
   .ore-row .nodata{color:var(--text-faint);font-style:italic;}
-  .ore-row span:last-child{text-align:right;}
-  .ore-table-head.priced span:last-child{text-align:right;}
+  .ore-row span:not(:first-child), .ore-table-head span:not(:first-child){text-align:right;}
 
   .value-flag{
     flex-basis:100%;
@@ -564,6 +583,37 @@
     padding:40px 0;
     text-align:center;
   }
+  .empty-state button{
+    display:block;
+    margin:12px auto 0;
+    background:none;
+    border:1px solid var(--border);
+    color:var(--text-dim);
+    font-size:13px;
+    padding:7px 14px;
+    border-radius:var(--radius);
+    cursor:pointer;
+  }
+  .empty-state button:hover{color:var(--text);border-color:var(--text-faint);}
+  .empty-state button:focus-visible{outline:2px solid var(--sleeper);outline-offset:2px;}
+  .ship-tag[title]{cursor:help;}
+
+  /* filters toggle: only shown on phones */
+  .filter-toggle{
+    display:none;
+    background:var(--panel);
+    border:1px solid var(--border);
+    color:var(--text-dim);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    padding:6px 11px;
+    border-radius:var(--radius);
+    cursor:pointer;
+  }
+  .filter-toggle:focus-visible{outline:2px solid var(--sleeper);outline-offset:2px;}
+  .filter-toggle b{color:var(--text);font-weight:600;}
+  .count-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;}
+  .count-row .count-line{margin-top:0;}
 
   footer{
     border-top:1px solid var(--border-soft);
@@ -575,8 +625,19 @@
 
   @media (max-width:640px){
     .search-wrap{margin-left:0;width:100%;}
-    #search{width:100%;}
+    #search, #search:focus{width:100%;}
     .glyph{width:280px;height:280px;top:-90px;right:-90px;}
+    header.top{padding:28px 0 20px;}
+    .lede{font-size:15px;margin-bottom:14px;}
+    .lede-more{display:none;}
+    .stat-line{margin-bottom:16px;}
+    .legend-wrap > summary{display:block;}
+    .toolbar{padding:10px 0;}
+    .tabs{margin-bottom:10px;}
+    .tab{margin-right:14px;}
+    .tab-suffix{display:none;}
+    .filter-toggle{display:inline-block;}
+    .toolbar:not(.filters-open) .filter-row{display:none;}
   }
 </style>
 </head>
@@ -595,33 +656,36 @@
       </svg>
     </div>
     <h1>Wormhole Site Field Guide</h1>
-    <p class="lede">Combat anomalies, hacking sites, gas clouds, ore deposits and shattered-system fields found across C1–C6 wormhole space. Spawns, triggers and yields at a glance.</p>
+    <p class="lede">Combat anomalies, hacking sites, gas clouds, ore deposits and shattered-system fields found across C1–C6 wormhole space. <span class="lede-more">Spawns, triggers and yields at a glance.</span></p>
     <p class="stat-line"><strong id="totalCount">…</strong> sites indexed · C1 – C6 and shattered</p>
     <p class="price-stamp" id="priceStamp"><span id="hubLabel">Jita</span> sell prices · <b id="priceDate">loading…</b></p>
+    <details class="legend-wrap" id="legendWrap">
+    <summary>Tag key</summary>
     <div class="legend">
       <span class="legend-item"><b>WEB</b> Webifier</span>
       <span class="legend-item"><b>VAMP</b> Vampire (energy drain)</span>
       <span class="legend-item"><b>SCRAM</b> Warp scrambler</span>
       <span class="legend-item"><b>RREP</b> Remote repair</span>
     </div>
+    </details>
   </div>
 </header>
 
 <div class="toolbar">
   <div class="wrap">
-    <div class="tabs" id="tabs">
-      <button class="tab" data-cat="combat" style="--tab-accent:#D97354">Combat sites</button>
-      <button class="tab" data-cat="datarelic" style="--tab-accent:#4FAFCF">Data &amp; relic sites</button>
-      <button class="tab" data-cat="gas" style="--tab-accent:#A78BE0">Gas sites</button>
-      <button class="tab" data-cat="ore" style="--tab-accent:#D4AC3B">Ore sites</button>
-      <button class="tab" data-cat="shattered" style="--tab-accent:#E5799E">Shattered sites</button>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Site categories">
+      <button class="tab" role="tab" id="tab-combat" aria-controls="grid" aria-selected="false" tabindex="-1" data-cat="combat" style="--tab-accent:#D97354">Combat<span class="tab-suffix"> sites</span></button>
+      <button class="tab" role="tab" id="tab-datarelic" aria-controls="grid" aria-selected="false" tabindex="-1" data-cat="datarelic" style="--tab-accent:#4FAFCF">Data &amp; relic<span class="tab-suffix"> sites</span></button>
+      <button class="tab" role="tab" id="tab-gas" aria-controls="grid" aria-selected="false" tabindex="-1" data-cat="gas" style="--tab-accent:#A78BE0">Gas<span class="tab-suffix"> sites</span></button>
+      <button class="tab" role="tab" id="tab-ore" aria-controls="grid" aria-selected="false" tabindex="-1" data-cat="ore" style="--tab-accent:#D4AC3B">Ore<span class="tab-suffix"> sites</span></button>
+      <button class="tab" role="tab" id="tab-shattered" aria-controls="grid" aria-selected="false" tabindex="-1" data-cat="shattered" style="--tab-accent:#E5799E">Shattered<span class="tab-suffix"> sites</span></button>
     </div>
-    <div class="filter-row">
-      <div class="chip-group" id="classChips"></div>
-      <div class="chip-group type-toggle" id="typeToggle">
-        <button class="chip" data-type="all">All</button>
-        <button class="chip" data-type="relic">Relic</button>
-        <button class="chip" data-type="data">Data</button>
+    <div class="filter-row" id="filterRow">
+      <div class="chip-group" id="classChips" role="group" aria-label="Wormhole class"></div>
+      <div class="chip-group type-toggle" id="typeToggle" role="group" aria-label="Site type">
+        <button class="chip" aria-pressed="false" data-type="all">All</button>
+        <button class="chip" aria-pressed="false" data-type="relic">Relic</button>
+        <button class="chip" aria-pressed="false" data-type="data">Data</button>
       </div>
       <div class="sort-wrap" id="marketWrap">
         <label for="marketSelect">Market</label>
@@ -642,10 +706,10 @@
       </div>
       <button class="reset-btn" id="resetBtn">Reset filters</button>
       <div class="search-wrap">
-        <input type="text" id="search" placeholder="Search site, ship, ore…">
+        <input type="search" id="search" aria-label="Search sites, ships and ore" placeholder="Search sites, ships, ore">
       </div>
     </div>
-    <p class="count-line" id="countLine"></p>
+    <div class="count-row"><p class="count-line" id="countLine" aria-live="polite"></p><button class="filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="filterRow">Filters</button></div>
   </div>
 </div>
 
@@ -653,7 +717,7 @@
   <p class="callout" id="drCallout"><b>Threat note:</b> sites named <b>Forgotten</b> or <b>Unsecured</b> spawn Sleeper NPCs. Sites named after a known pirate faction (Guristas, Sansha, Serpentis, etc.) are Sleeper-free.</p>
   <p class="callout" id="shCallout" style="--callout-accent:var(--shattered)"><b>Shattered wormholes only:</b> these sites spawn in shattered wormhole systems (destroyed planets). You will not find them in other wormholes. Amounts are approximate and the sites last 3–5 days once activated. No capital escalation is possible.</p>
   <p class="price-note" id="priceNote"><b>How values work:</b> estimated value is units × <span id="hubNote">Jita</span> sell price for the raw material, before taxes, hauling or reprocessing. Prices refresh daily and are estimates only. A <span class="star">*</span> marks a price based on very few orders or far from the other hubs, so treat it with caution.</p>
-  <div id="grid"></div>
+  <div id="grid" role="tabpanel" aria-labelledby="tab-combat"></div>
 </main>
 
 <footer class="wrap">
