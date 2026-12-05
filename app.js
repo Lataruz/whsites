@@ -1180,12 +1180,10 @@ document.getElementById('totalCount').textContent = combatSites.length + dataRel
 
 /* ---------------- render helpers ---------------- */
 function shipRow(s){
+  const flags = (s.trigger||s.tag) ? `<span class="ship-flags">${s.trigger?`<span class="trigger-flag">${s.trigger==='?'?'trigger?':'trigger'}</span>`:''}${s.tag?`<span class="ship-tag" title="${tagTitle(s.tag)}">${s.tag}</span>`:''}</span>` : '';
   return `<li class="ship-row${s.trigger?' is-trigger':''}">
-    <span class="ship-name">${s.name}</span>
-    <span class="ship-qty">×${s.qty}</span>
-    <span class="ship-hull">${s.hull}</span>
-    ${s.tag?`<span class="ship-tag" title="${tagTitle(s.tag)}">${s.tag}</span>`:''}
-    ${s.trigger?`<span class="trigger-flag">${s.trigger==='?'?'trigger?':'trigger'}</span>`:''}
+    <span class="ship-main"><span class="ship-name">${s.name}</span><span class="ship-qty">×${s.qty}</span><span class="ship-hull">${s.hull}</span></span>
+    ${flags}
     ${s.note?`<span class="ship-note">${s.note}</span>`:''}
   </li>`;
 }
@@ -1279,14 +1277,20 @@ function missingText(missing){
   return parts.join('; ');
 }
 
-function valueStrip(site){
+// A site headline needs at least half of its rows priced, otherwise one item would stand in for the whole site.
+function valueReliable(site){
+  const v = siteValue(site);
+  return v.priced*2 >= v.count;
+}
+
+function valueStrip(site, compact){
   const v = siteValue(site);
   return `<div class="value-strip">
     <span class="value-main">${v.partial?'≥':'≈'} ${fmtIsk(v.headline)}${v.allThin?'<span class="star">*</span>':''} <small>ISK${v.partial?` · partial, ${v.priced} of ${v.count} priced`:''}</small></span>
     ${(v.thin>0 && !v.allThin)?`<span class="value-thin">+ ${fmtIsk(v.thin)} on thin prices<span class="star">*</span></span>`:''}
     ${v.perM3!==null?`<span class="value-sub">${Math.round(v.perM3).toLocaleString('en-US')} ISK per m³${(v.partial || (v.thin>0 && !v.allThin))?' (reliable prices only)':''}</span>`:''}
-    ${v.missing.length?`<span class="value-miss">Not counted: ${missingText(v.missing)}</span>`:''}
-    ${v.flagged.length?`<span class="value-flag"><span class="star">*</span> Thin or unusual price${v.allThin?'':', kept out of the main figure'}: ${v.flagged.map(esc).join(', ')}</span>`:''}
+    ${v.missing.length?`<span class="value-miss">${compact?`${v.missing.length} of ${v.count} not counted (no or too few orders, marked in the rows below)`:`Not counted: ${missingText(v.missing)}`}</span>`:''}
+    ${v.flagged.length?`<span class="value-flag"><span class="star">*</span> ${compact?'Thin price':`Thin or unusual price${v.allThin?'':', kept out of the main figure'}: ${v.flagged.map(esc).join(', ')}`}</span>`:''}
   </div>`;
 }
 
@@ -1306,7 +1310,7 @@ function updatePriceStamp(){
 }
 
 function waveCard(site, accent, classLabel){
-  return `<article class="site-card" style="--accent:${accent};--accent-dim:${accent==='var(--combat)'?'var(--combat-dim)':accent==='var(--datarelic)'?'var(--datarelic-dim)':accent}">
+  return `<article class="site-card" style="--accent:${accent};--accent-dim:${accent==='var(--combat)'?'var(--combat-dim)':accent==='var(--datarelic)'?'var(--datarelic-dim)':accent};${accent==='var(--combat)'?'--accent-text:var(--combat-text)':''}">
     <div class="site-card-head">
       ${showBadges?`<span class="class-badge">${classLabel}</span>`:''}
       <h3>${site.name}</h3>
@@ -1373,14 +1377,14 @@ function oreCard(site){
 
 function shatteredCard(site){
   const isIce = site.kind==='Ice';
-  const anyPrice = site.ores.some(o=>priceUsable(site,o.ore)!==null);
+  const showValue = valueReliable(site);
   return `<article class="site-card" style="--accent:var(--shattered);--accent-dim:var(--shattered-dim)">
     <div class="site-card-head">
       ${showBadges?`<span class="class-badge">${site.classRange}</span>`:''}
       <h3>${site.name}</h3>
       <span class="type-badge">${site.kind}</span>
     </div>
-    ${anyPrice?valueStrip(site):`<p class="no-price-note">Ice sells too thinly at ${esc(hubLabel())} (very few sell orders) to give a reliable value estimate for this site.</p>`}
+    ${showValue?valueStrip(site,true):`<p class="no-price-note">Not enough ${isIce?'ice':'ore'} prices at ${esc(hubLabel())} for a site value. The rows below show the prices that exist.</p>`}
     <div class="ore-table">
       <div class="ore-table-head priced"><span>${isIce?'Ice':'Ore'}</span><span>Units</span><span>Cargo m³</span><span>Value</span></div>
       ${site.ores.map(o=>{
@@ -1432,6 +1436,7 @@ function syncChips(){
   const on = selectedClasses.size + (activeType!=='all'?1:0) + (search.value.trim()?1:0) + (sortSelect.value!=='default'?1:0);
   const priced = activeCategory==='gas' || activeCategory==='ore' || activeCategory==='shattered';
   document.getElementById('filterToggle').innerHTML = 'Filters' + (on?` <b>(${on})</b>`:'') + (priced?` · ${esc(hubLabel())}`:'');
+  writeHash();
 }
 
 function accentFor(cat){
@@ -1575,7 +1580,8 @@ function render(){
   const sortMode = (activeCategory==='gas' || activeCategory==='ore' || activeCategory==='shattered') ? sortSelect.value : 'default';
   if(sortMode!=='default'){
     // One flat list, so the order isn't broken up by class groups
-    const keyFn = sortMode==='perm3' ? (s=>siteValue(s).perM3 ?? -1) : (s=>siteValue(s).headline);
+    const ok = s => activeCategory!=='shattered' || valueReliable(s);
+    const keyFn = sortMode==='perm3' ? (s=>ok(s) ? (siteValue(s).perM3 ?? -1) : -1) : (s=>ok(s) ? siteValue(s).headline : -1);
     filtered.sort((a,b)=>keyFn(b)-keyFn(a));
     groups.set(sortMode==='perm3' ? 'Sorted by ISK per m³' : 'Sorted by estimated value', filtered);
   } else {
@@ -1589,6 +1595,8 @@ function render(){
   showBadges = sortMode!=='default';
   const accent = accentVarFor(activeCategory);
   let html = '';
+  let gi = 0;
+  const jumps = [];
   groups.forEach((list, key)=>{
     const cards = list.map(s=>{
       if(activeCategory==='gas') return gasCard(s);
@@ -1596,18 +1604,78 @@ function render(){
       if(activeCategory==='shattered') return shatteredCard(s);
       return waveCard(s, accent, s.class);
     }).join('');
-    html += `<div class="group"><p class="group-title">${key}</p><div class="cards">${cards}</div></div>`;
+    const gid = 'group-'+(gi++);
+    jumps.push([gid, key]);
+    html += `<div class="group" id="${gid}"><h2 class="group-title">${key}</h2><div class="cards">${cards}</div></div>`;
   });
+  const jumpRow = document.getElementById('jumpRow');
+  const showJumps = (activeCategory==='combat' || activeCategory==='datarelic') && sortMode==='default' && jumps.length>2;
+  jumpRow.innerHTML = showJumps ? jumps.map(([id,k])=>`<button type="button" class="jump" data-target="${id}">${k}</button>`).join('') : '';
+  jumpRow.classList.toggle('show', showJumps);
 
   grid.innerHTML = html || `<div class="empty-state">No sites match those filters.<button type="button" data-reset>Reset filters</button></div>`;
   grid.setAttribute('aria-labelledby', 'tab-'+activeCategory);
   document.getElementById('countLine').textContent = `${filtered.length} site${filtered.length===1?'':'s'} shown`;
 }
 
+/* ---------------- shareable state (URL hash) ----------------
+   Example: #gas?class=C5&hub=amarr&sort=value */
+const CATS = ['combat','datarelic','gas','ore','shattered'];
+let hashReady = false;
+function writeHash(){
+  if(!hashReady) return;
+  const p = new URLSearchParams();
+  if(activeCategory!=='shattered' && selectedClasses.size) p.set('class', [...selectedClasses].sort().join(','));
+  if(activeCategory==='datarelic' && activeType!=='all') p.set('type', activeType);
+  if(activeCategory==='gas' || activeCategory==='ore' || activeCategory==='shattered'){
+    p.set('hub', currentHub);
+    if(sortSelect.value!=='default') p.set('sort', sortSelect.value);
+  }
+  const q = search.value.trim();
+  if(q) p.set('q', q);
+  const qs = p.toString().replace(/%2C/g, ',');
+  const h = (activeCategory==='combat' && !qs) ? '' : '#' + activeCategory + (qs ? '?' + qs : '');
+  try{ history.replaceState(null, '', location.pathname + location.search + h); }catch(e){}
+}
+function applyHash(){
+  const raw = decodeURIComponent(location.hash.slice(1) || '');
+  const [cat, qs=''] = raw.split('?');
+  const p = new URLSearchParams(qs);
+  const wanted = CATS.includes(cat) ? cat : 'combat';
+  if(wanted!==activeCategory) tabsEl.querySelector(`[data-cat="${wanted}"]`).click();
+  selectedClasses = new Set((p.get('class')||'').split(',').filter(c=>classList.includes(c)));
+  activeType = ['relic','data'].includes(p.get('type')) && wanted==='datarelic' ? p.get('type') : 'all';
+  search.value = p.get('q') || '';
+  if(HUB_ORDER.includes(p.get('hub'))){
+    currentHub = p.get('hub');
+    marketSelect.value = currentHub;
+  }
+  const s = p.get('sort');
+  const sortOk = [...sortSelect.options].some(o=>o.value===s && !o.hidden);
+  sortSelect.value = sortOk && (wanted==='gas' || wanted==='ore' || wanted==='shattered') ? s : 'default';
+  updatePriceStamp();
+  syncChips();
+  render();
+}
+window.addEventListener('hashchange', applyHash);
+
+// Jump links on the phone: scroll to a class group below the sticky toolbar
+function updateToolbarH(){ document.documentElement.style.setProperty('--toolbar-h', (toolbarEl.offsetHeight + 8) + 'px'); }
+updateToolbarH();
+try{ new ResizeObserver(updateToolbarH).observe(toolbarEl); }catch(e){ window.addEventListener('resize', updateToolbarH); }
+document.getElementById('jumpRow').addEventListener('click', e=>{
+  const b = e.target.closest('[data-target]');
+  if(!b) return;
+  const el = document.getElementById(b.dataset.target);
+  if(el) el.scrollIntoView({block:'start'});
+});
+
 syncChips();
 updatePriceStamp();
 render();
 updateTabFade();
+if(location.hash.length>1) applyHash();
+hashReady = true;
 
 // When hosted, pick up the daily-refreshed prices.json (silently keeps the fallback if unavailable)
 fetch('prices.json', {cache:'no-store'})

@@ -8,3 +8,4 @@ A quick-reference guide to EVE Online wormhole sites (combat, data and relic, ga
 - Prices come from [EVE Tycoon](https://evetycoon.com/market) (each hub's whole region). Site values are rough estimates.
 
 Compiled by Lataruz. EVE Online is a trademark of CCP hf.
+- The current tab, class, market, sort and search are kept in the URL hash, so a link such as `#gas?class=C5&hub=amarr` opens the same view for someone else.

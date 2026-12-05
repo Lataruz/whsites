@@ -32,6 +32,8 @@
     --gas:#A78BE0;
     --gas-dim:rgba(167,139,224,.14);
     --ore:#D4AC3B;
+    --ore-text:#E6C258;
+    --combat-text:#EA9A82;
     --ore-dim:rgba(212,172,59,.14);
     --shattered:#E5799E;
     --shattered-dim:rgba(229,121,158,.14);
@@ -166,6 +168,7 @@
   .tabs.fade-left.fade-right{-webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);}
   .tab.active{color:var(--tab-accent,var(--text));border-color:var(--tab-accent,var(--text));}
   .tab:focus-visible{outline:2px solid var(--sleeper);outline-offset:3px;}
+  .escalation > summary:focus-visible,.legend-wrap > summary:focus-visible{outline:2px solid var(--sleeper);outline-offset:2px;border-radius:var(--radius);}
 
   .filter-row{
     display:flex;
@@ -251,7 +254,7 @@
     margin:-14px 0 24px;
   }
   .price-stamp b{color:var(--text-dim);font-weight:500;}
-  .price-stamp.stale b{color:var(--ore);}
+  .price-stamp.stale b{color:var(--ore-text);}
 
   .sort-wrap{display:none;align-items:center;gap:6px;}
   .sort-wrap.show{display:flex;}
@@ -306,7 +309,7 @@
   .value-thin{
     font-family:'IBM Plex Mono',monospace;
     font-size:12.5px;
-    color:var(--ore);
+    color:var(--ore-text);
   }
   .value-sub{
     font-family:'IBM Plex Mono',monospace;
@@ -315,8 +318,8 @@
   }
   .value-miss{
     flex-basis:100%;
-    font-size:11.5px;
-    color:var(--ore);
+    font-size:12px;
+    color:var(--ore-text);
   }
 
   .cloud-row .cloud-name{font-weight:500;}
@@ -343,7 +346,7 @@
 
   .value-flag{
     flex-basis:100%;
-    font-size:11.5px;
+    font-size:12px;
     color:var(--text-faint);
   }
   .star{color:var(--ore);margin-left:1px;}
@@ -368,7 +371,7 @@
   }
   .callout.show{display:block;}
   #shCallout{border-left-color:var(--shattered);}
-  .verify-flag{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--shattered);border:1px solid var(--shattered);border-radius:3px;padding:0 4px;margin-left:4px;}
+  .verify-flag{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--shattered);border:1px solid var(--shattered);border-radius:3px;padding:0 4px;margin-left:4px;}
   .no-price-note{font-size:12px;color:var(--text-faint);margin:0 0 12px;}
   .callout b{color:var(--text);}
 
@@ -386,6 +389,7 @@
     margin:0 0 16px;
     border-bottom:1px solid var(--border-soft);
   }
+  .group{scroll-margin-top:var(--toolbar-h,150px);}
   .cards{
     display:grid;
     grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
@@ -408,7 +412,7 @@
   }
   .class-badge{
     font-family:'IBM Plex Mono',monospace;
-    font-size:11px;
+    font-size:11.5px;
     font-weight:600;
     color:var(--accent);
     background:var(--accent-dim);
@@ -424,7 +428,7 @@
   }
   .type-badge{
     font-family:'IBM Plex Mono',monospace;
-    font-size:10.5px;
+    font-size:11.5px;
     color:var(--text-faint);
     border:1px solid var(--border);
     border-radius:4px;
@@ -452,20 +456,22 @@
     color:var(--text);
   }
   .ship-row.is-trigger{color:var(--text);}
+  .ship-main{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:0 6px;min-width:0;}
+  .ship-flags{display:inline-flex;align-items:center;flex-wrap:nowrap;gap:6px;}
   .ship-name{font-weight:500;}
   .ship-qty{color:var(--text-dim);font-family:'IBM Plex Mono',monospace;font-size:12px;}
   .ship-hull{color:var(--text-faint);font-size:12px;}
   .ship-tag{
     font-family:'IBM Plex Mono',monospace;
-    font-size:10.5px;
-    color:var(--accent);
+    font-size:11.5px;
+    color:var(--accent-text,var(--accent));
     background:var(--accent-dim);
     border-radius:3px;
     padding:1px 5px;
   }
   .trigger-flag{
     font-family:'IBM Plex Mono',monospace;
-    font-size:10px;
+    font-size:11.5px;
     color:#04140F;
     background:var(--sleeper);
     border-radius:3px;
@@ -491,7 +497,7 @@
     font-weight:600;
     letter-spacing:.04em;
     text-transform:uppercase;
-    color:var(--combat);
+    color:var(--combat-text);
   }
   .escalation > summary::-webkit-details-marker{display:none;}
   .escalation > summary::after{
@@ -504,7 +510,7 @@
   .escalation[open] > summary::after{content:"\2212";}
   .esc-pill{
     font-family:'IBM Plex Mono',monospace;
-    font-size:10px;
+    font-size:11.5px;
     font-weight:600;
     color:var(--combat);
     border:1px solid var(--combat);
@@ -525,7 +531,7 @@
 
   .esc-unverified{
     font-size:12px;
-    color:var(--ore);
+    color:var(--ore-text);
     background:var(--ore-dim);
     border-radius:4px;
     padding:6px 9px;
@@ -547,7 +553,7 @@
 
   .flag-note{
     font-size:12px;
-    color:var(--ore);
+    color:var(--ore-text);
     background:var(--ore-dim);
     border-radius:4px;
     padding:6px 9px;
@@ -565,7 +571,7 @@
   .ore-table-head{
     color:var(--text-faint);
     font-family:'IBM Plex Mono',monospace;
-    font-size:10.5px;
+    font-size:11.5px;
     text-transform:uppercase;
     letter-spacing:.04em;
     border-bottom:1px solid var(--border-soft);
@@ -615,6 +621,22 @@
   .count-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;}
   .count-row .count-line{margin-top:0;}
 
+  .jump-row{display:none;}
+  .jump{
+    flex:none;
+    background:var(--panel);
+    border:1px solid var(--border);
+    color:var(--text-dim);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    padding:0 14px;
+    min-height:40px;
+    border-radius:999px;
+    cursor:pointer;
+  }
+  .jump:focus-visible{outline:2px solid var(--sleeper);outline-offset:2px;}
+  .jump:hover{color:var(--text);border-color:var(--text-faint);}
+
   footer{
     border-top:1px solid var(--border-soft);
     padding:22px 0 40px;
@@ -636,8 +658,27 @@
     .tabs{margin-bottom:10px;}
     .tab{margin-right:14px;}
     .tab-suffix{display:none;}
-    .filter-toggle{display:inline-block;}
+    .filter-toggle{display:inline-flex;align-items:center;min-height:44px;}
     .toolbar:not(.filters-open) .filter-row{display:none;}
+    .tab{min-height:44px;padding:0 4px;}
+    .legend-wrap > summary{display:flex;align-items:center;min-height:44px;}
+    .chip,.reset-btn{min-height:40px;}
+    #sortSelect,#marketSelect,#search{min-height:40px;}
+    .jump-row.show{display:flex;gap:8px;overflow-x:auto;margin-top:8px;padding-bottom:2px;}
+    .ore-table-head.priced{display:none;}
+    .ore-row.priced{
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      grid-template-areas:"name name name value" "units units cargo cargo";
+      row-gap:0;column-gap:8px;padding:6px 0;
+      border-bottom:1px solid var(--border-soft);
+    }
+    .ore-row.priced:last-child{border-bottom:none;}
+    .ore-row.priced > span:nth-child(1){grid-area:name;font-size:13px;}
+    .ore-row.priced > span:nth-child(2){grid-area:units;text-align:left;font-size:12px;color:var(--text-faint);}
+    .ore-row.priced > span:nth-child(3){grid-area:cargo;text-align:right;font-size:12px;color:var(--text-faint);}
+    .ore-row.priced > span:nth-child(4){grid-area:value;font-size:13px;color:var(--text);}
+    .ore-row.priced > span:nth-child(2)::after{content:" units";}
+    .ore-row.priced > span:nth-child(3)::after{content:" m³";}
   }
 </style>
 </head>
@@ -666,6 +707,8 @@
       <span class="legend-item"><b>VAMP</b> Vampire (energy drain)</span>
       <span class="legend-item"><b>SCRAM</b> Warp scrambler</span>
       <span class="legend-item"><b>RREP</b> Remote repair</span>
+      <span class="legend-item"><b>trigger</b> Kill this ship to start the next wave</span>
+      <span class="legend-item"><b>trigger?</b> Trigger not confirmed</span>
     </div>
     </details>
   </div>
@@ -709,6 +752,7 @@
         <input type="search" id="search" aria-label="Search sites, ships and ore" placeholder="Search sites, ships, ore">
       </div>
     </div>
+    <div class="jump-row" id="jumpRow" role="group" aria-label="Jump to class"></div>
     <div class="count-row"><p class="count-line" id="countLine" aria-live="polite"></p><button class="filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="filterRow">Filters</button></div>
   </div>
 </div>
